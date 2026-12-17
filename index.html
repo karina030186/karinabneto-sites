@@ -717,13 +717,9 @@
           <a class="btn btn-ghost" href="https://www.instagram.com/karinabneto.sites" target="_blank" rel="noopener">Ver o Instagram</a>
         </div>
         <p class="cta-note">Orçamento sem compromisso · Fortaleza – CE</p>
-        <form class="form-orcamento" id="form-orcamento" action="https://formsubmit.co/karinabneto@gmail.com" method="POST">
+        <form class="form-orcamento" id="form-orcamento">
           <h3>Prefere preencher um formulário?</h3>
-          <p class="form-sub">Deixe seus dados que eu retorno com o orçamento sem compromisso.</p>
-          <input type="hidden" name="_subject" value="Novo pedido de orçamento pelo site">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <p class="form-sub">Preencha rapidinho: o pedido abre pronto no WhatsApp e você só confirma o envio.</p>
           <div class="form-grid">
             <div class="form-campo">
               <label for="f-nome">Seu nome</label>
@@ -751,7 +747,7 @@
               <textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre o seu negócio"></textarea>
             </div>
           </div>
-          <button class="btn btn-wa" type="submit" style="background:var(--red)">Enviar pedido de orçamento</button>
+          <button class="btn btn-wa" type="submit" style="background:var(--red)">Enviar pedido</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
 
@@ -850,35 +846,36 @@
     window.location.href = a.href;
   });
 
-  // Formulário de orçamento: envio leve via AJAX (FormSubmit),
-  // com mensagem de sucesso na própria página. Se o fetch falhar,
-  // cai para o envio normal do formulário.
+  // Formulário de orçamento: monta o pedido e abre o WhatsApp
+  // da Karina já com a mensagem pronta — a pessoa só confirma.
   var form = document.getElementById("form-orcamento");
-  if (form && window.fetch) {
+  if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var status = document.getElementById("form-status");
       var btn = form.querySelector('button[type="submit"]');
+      var status = document.getElementById("form-status");
       btn.disabled = true;
-      btn.textContent = "Enviando...";
-      status.className = "form-status";
-      status.textContent = "";
-      fetch("https://formsubmit.co/ajax/karinabneto@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
-      }).then(function (r) {
-        if (!r.ok) throw new Error("falha");
-        form.reset();
-        status.className = "form-status ok";
-        status.textContent = "Recebido! Obrigada pelo contato — retorno em breve com o seu orçamento sem compromisso.";
+      btn.textContent = "Abrindo o WhatsApp...";
+      var d = new FormData(form);
+      var linhas = [
+        "Oi, Karina! Quero um orçamento sem compromisso.",
+        "",
+        "Nome: " + (d.get("nome") || ""),
+        "Meu WhatsApp: " + (d.get("whatsapp") || ""),
+        "Tipo de negócio: " + (d.get("tipo_de_negocio") || ""),
+        "O que eu quero: " + (d.get("o_que_quer") || "")
+      ];
+      var msg = (d.get("mensagem") || "").toString().trim();
+      if (msg) linhas.push("Mensagem: " + msg);
+      var url = "https://api.whatsapp.com/send?phone=5585991857148&text=" +
+        encodeURIComponent(linhas.join("\n"));
+      status.className = "form-status ok";
+      status.textContent = "Quase lá! É só tocar em enviar na conversa do WhatsApp.";
+      window.location.href = url;
+      setTimeout(function () {
         btn.disabled = false;
-        btn.textContent = "Enviar pedido de orçamento";
-      }).catch(function () {
-        status.className = "form-status erro";
-        status.textContent = "Não consegui enviar agora. Tentando do outro jeito...";
-        form.submit();
-      });
+        btn.textContent = "Enviar pedido";
+      }, 3000);
     });
   }
 })();
