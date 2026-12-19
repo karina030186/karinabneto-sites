@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karinabneto-sites.karina030186.workers.dev/sitemap.xml
