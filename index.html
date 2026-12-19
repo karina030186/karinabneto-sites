@@ -319,6 +319,11 @@
   .quem-foot{margin-top:28px; color:var(--muted)}
   .quem-foot strong{color:var(--red)}
 
+  /* ---------- diferenciais ---------- */
+  .dif-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:560px){ .dif-grid{grid-template-columns:1fr} }
+  .footer-bairros{flex-basis:100%; color:#8f8f8f; font-size:.9rem}
+
   /* ---------- como funciona ---------- */
   .passos{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
   @media (max-width:900px){ .passos{grid-template-columns:repeat(2,1fr)} }
@@ -436,6 +441,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#para-quem">Para quem é</a>
+      <a href="#diferenciais">Diferenciais</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="btn btn-wa btn-nav" href="https://api.whatsapp.com/send?phone=5585991857148&text=Oi%2C%20Karina!%20Quero%20um%20or%C3%A7amento%20para%20um%20site%20para%20o%20meu%20neg%C3%B3cio."><svg class="ico-wa" aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg> Pedir orçamento</a>
@@ -611,37 +617,54 @@
       </div>
       <div class="nichos">
         <article class="nicho">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg></span>
-          <h3>Salões e barbearias</h3>
-          <p>Serviços, preços, fotos do trabalho e agendamento pelo WhatsApp, sem depender só de indicação.</p>
-        </article>
-        <article class="nicho">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/><path d="M12 8v6M9 11h6"/></svg></span>
-          <h3>Clínicas e consultórios</h3>
-          <p>Especialidades, convênios, endereço e contato num lugar que transmite confiança para quem pesquisa.</p>
-        </article>
-        <article class="nicho">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7 5.5 3h13L20 7a3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-2 0Z"/><path d="M5 12.5V21h14v-8.5"/><path d="M9.5 21v-5h5v5"/></svg></span>
-          <h3>Lojas</h3>
-          <p>O que você vende, onde fica e como pedir — para o cliente chegar já sabendo o que quer.</p>
-        </article>
-        <article class="nicho">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v4M11 3v4M9 3v7M17 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 .8 3 2.5 3v9"/></svg></span>
-          <h3>Restaurantes e cafés</h3>
-          <p>Cardápio, horários, endereço e botão de pedido — quem está com fome decide rápido, no celular.</p>
-        </article>
-        <article class="nicho">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 11c3.2 0 6 2.7 6 5.4 0 2-1.6 3.1-3.4 3.1-1 0-1.7-.4-2.6-.4s-1.6.4-2.6.4C7.6 19.5 6 18.4 6 16.4 6 13.7 8.8 11 12 11Z"/></svg></span>
-          <h3>Pet shops</h3>
-          <p>Banho, tosa, produtos e agendamento fácil para os tutores do bairro encontrarem você primeiro.</p>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+          <h3>Profissionais liberais</h3>
+          <p>Psicólogos, advogados, dentistas, nutricionistas e outros profissionais que vivem de agenda e confiança. Especialidades, endereço e contato num lugar só, fácil de achar no Google.</p>
         </article>
         <article class="nicho">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>
-          <h3>Prestadores de serviço</h3>
-          <p>Eletricistas, encanadores, diaristas, professores, advogados… Quem precisa, pesquisa — e chama quem aparece.</p>
+          <h3>Prestadores de serviços</h3>
+          <p>Clínicas, estética, pet shops, fisioterapia e serviços em geral. O que você oferece, onde atende e botão direto para pedir orçamento no WhatsApp.</p>
+        </article>
+        <article class="nicho">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7 5.5 3h13L20 7a3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-2 0Z"/><path d="M5 12.5V21h14v-8.5"/><path d="M9.5 21v-5h5v5"/></svg></span>
+          <h3>Negócios locais</h3>
+          <p>Salões, barbearias, lojas, restaurantes e comércios do bairro. Serviços, horários e endereço para quem pesquisa perto encontrar você.</p>
         </article>
       </div>
       <p class="quem-foot">Seu negócio não está na lista? <strong>Provavelmente também funciona.</strong> Me chama e a gente conversa sobre o seu caso.</p>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Diferenciais</h2>
+        <p>O que você recebe junto com o site — sem termo técnico e sem promessa exagerada.</p>
+      </div>
+      <div class="dif-grid">
+        <article class="nicho">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <h3>Rápido no celular, mesmo no 4G</h3>
+          <p>Página leve, que abre rápido no celular do seu cliente. Ele vê seu serviço e seu telefone sem ficar esperando carregar.</p>
+        </article>
+        <article class="nicho">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
+          <h3>Foco em contato no WhatsApp</h3>
+          <p>Botões diretos para o seu WhatsApp, com a mensagem já preenchida, para o cliente chamar sem esforço.</p>
+        </article>
+        <article class="nicho">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <h3>Preparado para o Google em Fortaleza</h3>
+          <p>Estrutura organizada, com títulos e descrições claros, para ajudar seu negócio a ser encontrado nas buscas da cidade.</p>
+        </article>
+        <article class="nicho">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <h3>Segurança sem dor de cabeça</h3>
+          <p>Cadeado de segurança (SSL) incluso e publicação em infraestrutura estável, sem você contratar hospedagem cara e complicada.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -836,6 +859,7 @@
       </a>
       <a href="/privacidade">Política de privacidade</a>
     </nav>
+    <p class="footer-bairros">Atendimento em toda Fortaleza — Aldeota, Meireles, Cocó, Fátima, Montese, Parangaba, Messejana e região.</p>
   </div>
 </footer>
 
